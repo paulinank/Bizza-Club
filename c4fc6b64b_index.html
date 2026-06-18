@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE BIZZA CLUB — Coming Soon</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@200;300;400;500&family=Dancing+Script:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bizza-blue: #8DDFED;
+      --bizza-dark: #080808;
+      --bizza-white: #F5F0EB;
+      --bizza-grey: #1a1a1a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bizza-dark);
+      color: var(--bizza-white);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 48px;
+      background: linear-gradient(to bottom, rgba(8,8,8,0.9) 0%, transparent 100%);
+      backdrop-filter: blur(2px);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--bizza-white);
+      text-decoration: none;
+    }
+
+    .nav-logo span {
+      font-family: 'Dancing Script', cursive;
+      color: var(--bizza-blue);
+      font-size: 1.2rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(245,240,235,0.6);
+      text-decoration: none;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--bizza-blue); }
+
+    /* ─── HERO ────────────────────────────── */
+    #hero {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: 
+        radial-gradient(ellipse at 30% 60%, rgba(141,223,237,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse at 70% 30%, rgba(141,223,237,0.05) 0%, transparent 50%),
+        linear-gradient(135deg, #080808 0%, #111111 50%, #080808 100%);
+      z-index: 0;
+    }
+
+    /* Animated particles */
+    .particles {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: var(--bizza-blue);
+      border-radius: 50%;
+      animation: float linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes float {
+      0%   { transform: translateY(100vh) translateX(0); opacity: 0; }
+      10%  { opacity: 0.6; }
+      90%  { opacity: 0.3; }
+      100% { transform: translateY(-10vh) translateX(30px); opacity: 0; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.65rem;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--bizza-blue);
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeUp 1s 0.3s forwards;
+    }
+
+    .hero-logo {
+      margin-bottom: 48px;
+      opacity: 0;
+      animation: fadeUp 1s 0.5s forwards;
+    }
+
+    .hero-logo-text {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      line-height: 1;
+    }
+
+    .logo-the, .logo-club {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(5rem, 12vw, 10rem);
+      letter-spacing: -0.02em;
+      color: var(--bizza-white);
+      line-height: 0.9;
+    }
+
+    .logo-bizza {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      color: var(--bizza-blue);
+      text-shadow: 0 0 40px rgba(141,223,237,0.3);
+      padding: 0 16px;
+    }
+
+    .hero-tagline {
+      font-size: 0.8rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(245,240,235,0.4);
+      margin-bottom: 64px;
+      opacity: 0;
+      animation: fadeUp 1s 0.7s forwards;
+    }
+
+    /* ─── COUNTDOWN ───────────────────────── */
+    .countdown-wrapper {
+      opacity: 0;
+      animation: fadeUp 1s 0.9s forwards;
+    }
+
+    .countdown-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: rgba(245,240,235,0.4);
+      margin-bottom: 24px;
+    }
+
+    .countdown {
+      display: flex;
+      gap: 32px;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .countdown-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .countdown-num {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 400;
+      color: var(--bizza-white);
+      line-height: 1;
+      min-width: 80px;
+      text-align: center;
+    }
+
+    .countdown-sep {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: var(--bizza-blue);
+      padding-bottom: 8px;
+    }
+
+    .countdown-unit {
+      font-size: 0.55rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(245,240,235,0.3);
+      margin-top: 8px;
+    }
+
+    .email-signup {
+      margin-top: 48px;
+      display: flex;
+      gap: 0;
+      max-width: 420px;
+      opacity: 0;
+      animation: fadeUp 1s 1.1s forwards;
+    }
+
+    .email-input {
+      flex: 1;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(141,223,237,0.2);
+      border-right: none;
+      color: var(--bizza-white);
+      padding: 14px 20px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .email-input::placeholder { color: rgba(245,240,235,0.3); }
+    .email-input:focus { border-color: var(--bizza-blue); }
+
+    .email-btn {
+      background: var(--bizza-blue);
+      color: var(--bizza-dark);
+      border: none;
+      padding: 14px 24px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .email-btn:hover {
+      background: var(--bizza-white);
+      transform: scale(1.02);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      animation: fadeUp 1s 1.5s forwards;
+    }
+
+    .scroll-hint span {
+      font-size: 0.55rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: rgba(245,240,235,0.3);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, rgba(141,223,237,0.6), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+
+    /* ─── LIFESTYLE VIDEO SECTION ─────────── */
+    #lifestyle {
+      position: relative;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .lifestyle-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        #080808 0%,
+        #0d1a1e 40%,
+        #0a1215 70%,
+        #080808 100%
+      );
+    }
+
+    .lifestyle-grid {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 2px;
+      opacity: 0.15;
+    }
+
+    .lifestyle-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(0.5) contrast(1.2);
+    }
+
+    .lifestyle-overlay {
+      position: absolute;
+      inset: 0;
+      background: 
+        linear-gradient(to right, rgba(8,8,8,0.9) 0%, rgba(8,8,8,0.4) 50%, rgba(8,8,8,0.9) 100%),
+        linear-gradient(to bottom, rgba(8,8,8,0.7) 0%, transparent 30%, transparent 70%, rgba(8,8,8,0.9) 100%);
+    }
+
+    .lifestyle-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 800px;
+      padding: 80px 48px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.6rem;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--bizza-blue);
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 5vw, 5rem);
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 32px;
+      text-transform: uppercase;
+    }
+
+    .section-title .accent {
+      font-style: italic;
+      color: var(--bizza-blue);
+    }
+
+    .section-body {
+      font-size: 0.9rem;
+      line-height: 1.9;
+      color: rgba(245,240,235,0.6);
+      max-width: 560px;
+      margin: 0 auto 40px;
+    }
+
+    /* ─── VIDEO EMBED MOCK ────────────────── */
+    .video-frame {
+      position: relative;
+      width: 100%;
+      max-width: 700px;
+      margin: 0 auto 40px;
+      aspect-ratio: 16/9;
+      background: #111;
+      border: 1px solid rgba(141,223,237,0.15);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .video-inner {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #0d1a1e, #111, #0a0a0a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .video-shimmer {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        105deg,
+        transparent 30%,
+        rgba(141,223,237,0.04) 50%,
+        transparent 70%
+      );
+      animation: shimmer 3s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    .play-btn {
+      width: 72px;
+      height: 72px;
+      border: 2px solid var(--bizza-blue);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+      z-index: 1;
+      background: rgba(141,223,237,0.1);
+    }
+
+    .play-btn:hover {
+      background: var(--bizza-blue);
+      transform: scale(1.1);
+    }
+
+    .play-btn svg { margin-left: 4px; }
+
+    .video-caption {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(245,240,235,0.3);
+      z-index: 1;
+    }
+
+    /* ─── LIFESTYLE PILLS ─────────────────── */
+    .lifestyle-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 32px;
+    }
+
+    .pill {
+      border: 1px solid rgba(141,223,237,0.2);
+      padding: 8px 20px;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(245,240,235,0.5);
+      transition: all 0.3s;
+    }
+
+    .pill:hover {
+      border-color: var(--bizza-blue);
+      color: var(--bizza-blue);
+      background: rgba(141,223,237,0.05);
+    }
+
+    /* ─── MISSION ─────────────────────────── */
+    #mission {
+      padding: 140px 48px;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .mission-text .section-title {
+      text-align: left;
+    }
+
+    .mission-text .section-body {
+      margin: 0 0 40px;
+      text-align: left;
+    }
+
+    .mission-stat {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--bizza-blue);
+      line-height: 1;
+      min-width: 80px;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(245,240,235,0.4);
+      padding-top: 12px;
+    }
+
+    .mission-visual {
+      position: relative;
+    }
+
+    .gots-badge {
+      background: rgba(141,223,237,0.05);
+      border: 1px solid rgba(141,223,237,0.2);
+      padding: 48px;
+      text-align: center;
+      position: relative;
+    }
+
+    .gots-badge::before {
+      content: '';
+      position: absolute;
+      top: -1px; left: -1px; right: -1px; bottom: -1px;
+      background: linear-gradient(135deg, rgba(141,223,237,0.3), transparent, rgba(141,223,237,0.1));
+      z-index: -1;
+    }
+
+    .gots-icon {
+      width: 80px;
+      height: 80px;
+      border: 2px solid var(--bizza-blue);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--bizza-blue);
+    }
+
+    .gots-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+      color: var(--bizza-white);
+    }
+
+    .gots-body {
+      font-size: 0.8rem;
+      line-height: 1.8;
+      color: rgba(245,240,235,0.5);
+      margin-bottom: 28px;
+    }
+
+    .gots-tag {
+      display: inline-block;
+      background: rgba(141,223,237,0.1);
+      border: 1px solid rgba(141,223,237,0.3);
+      color: var(--bizza-blue);
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+    }
+
+    /* ─── DIVIDER ─────────────────────────── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 0 48px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .divider-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.4rem;
+      color: var(--bizza-blue);
+      white-space: nowrap;
+    }
+
+    /* ─── MANIFESTO ───────────────────────── */
+    #manifesto {
+      padding: 140px 48px;
+      text-align: center;
+      background: linear-gradient(to bottom, var(--bizza-dark), #0d1a1e, var(--bizza-dark));
+      position: relative;
+      overflow: hidden;
+    }
+
+    #manifesto::before {
+      content: 'BIZZA';
+      position: absolute;
+      font-family: 'Playfair Display', serif;
+      font-size: 25vw;
+      font-weight: 900;
+      color: rgba(141,223,237,0.02);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .manifesto-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      max-width: 960px;
+      margin: 64px auto;
+    }
+
+    .manifesto-item {
+      padding: 48px 32px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.04);
+      text-align: left;
+      transition: all 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .manifesto-item::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--bizza-blue);
+      transform: scaleX(0);
+      transition: transform 0.4s;
+    }
+
+    .manifesto-item:hover {
+      background: rgba(141,223,237,0.03);
+      border-color: rgba(141,223,237,0.1);
+    }
+
+    .manifesto-item:hover::after {
+      transform: scaleX(1);
+    }
+
+    .manifesto-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 900;
+      color: rgba(141,223,237,0.15);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .manifesto-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+      color: var(--bizza-white);
+    }
+
+    .manifesto-body {
+      font-size: 0.78rem;
+      line-height: 1.8;
+      color: rgba(245,240,235,0.45);
+    }
+
+    /* ─── MARQUEE ─────────────────────────── */
+    .marquee-wrapper {
+      overflow: hidden;
+      padding: 32px 0;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      background: rgba(141,223,237,0.02);
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 64px;
+      animation: marquee 20s linear infinite;
+      white-space: nowrap;
+    }
+
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 64px;
+      flex-shrink: 0;
+    }
+
+    .marquee-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-style: italic;
+      color: rgba(245,240,235,0.2);
+      letter-spacing: 0.05em;
+    }
+
+    .marquee-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--bizza-blue);
+      border-radius: 50%;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ─── NOTIFY CTA ──────────────────────── */
+    #notify {
+      padding: 140px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #notify::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 50%, rgba(141,223,237,0.07) 0%, transparent 70%);
+    }
+
+    .notify-content {
+      position: relative;
+      z-index: 1;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .notify-form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      margin-top: 48px;
+    }
+
+    .notify-input-row {
+      display: flex;
+      width: 100%;
+      max-width: 480px;
+      gap: 0;
+    }
+
+    .notify-success {
+      display: none;
+      color: var(--bizza-blue);
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 20px;
+    }
+
+    .notify-fine {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: rgba(245,240,235,0.2);
+      text-transform: uppercase;
+    }
+
+    /* ─── FOOTER ──────────────────────────── */
+    footer {
+      padding: 48px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: rgba(245,240,235,0.4);
+    }
+
+    .footer-logo span {
+      font-family: 'Dancing Script', cursive;
+      color: var(--bizza-blue);
+    }
+
+    .footer-copy {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(245,240,235,0.2);
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-social a {
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(245,240,235,0.3);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-social a:hover { color: var(--bizza-blue); }
+
+    /* ─── ANIMATIONS ──────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s, transform 0.8s;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ──────────────────────── */
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+
+      #mission {
+        grid-template-columns: 1fr;
+        padding: 80px 24px;
+        gap: 48px;
+      }
+
+      .manifesto-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .countdown { gap: 16px; }
+      .countdown-num { font-size: 2.5rem; min-width: 60px; }
+
+      .email-signup {
+        flex-direction: column;
+        max-width: 300px;
+      }
+
+      .email-input { border-right: 1px solid rgba(141,223,237,0.2); }
+
+      footer {
+        flex-direction: column;
+        gap: 24px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">THE <span>Bizza</span> CLUB</a>
+    <ul class="nav-links">
+      <li><a href="#lifestyle">Lifestyle</a></li>
+      <li><a href="#mission">Mission</a></li>
+      <li><a href="#manifesto">Manifesto</a></li>
+      <li><a href="#notify">Notify Me</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO + COUNTDOWN -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+
+    <!-- Floating particles -->
+    <div class="particles" id="particles"></div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow">Something big is dropping</p>
+
+      <div class="hero-logo">
+        <div class="hero-logo-text">
+          <span class="logo-the">THE</span>
+          <span class="logo-bizza">Bizza</span>
+          <span class="logo-club">CLUB</span>
+        </div>
+      </div>
+
+      <p class="hero-tagline">Quality. Style. No Compromises.</p>
+
+      <div class="countdown-wrapper">
+        <p class="countdown-label">Collection Drops In</p>
+        <div class="countdown">
+          <div class="countdown-item">
+            <div class="countdown-num" id="days">00</div>
+            <div class="countdown-unit">Days</div>
+          </div>
+          <span class="countdown-sep">:</span>
+          <div class="countdown-item">
+            <div class="countdown-num" id="hours">00</div>
+            <div class="countdown-unit">Hours</div>
+          </div>
+          <span class="countdown-sep">:</span>
+          <div class="countdown-item">
+            <div class="countdown-num" id="minutes">00</div>
+            <div class="countdown-unit">Mins</div>
+          </div>
+          <span class="countdown-sep">:</span>
+          <div class="countdown-item">
+            <div class="countdown-num" id="seconds">00</div>
+            <div class="countdown-unit">Secs</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="email-signup">
+        <input class="email-input" type="email" placeholder="Your email" id="hero-email" />
+        <button class="email-btn" onclick="submitEmail('hero-email')">Get Access</button>
+      </div>
+    </div>
+
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrapper">
+    <div class="marquee-track">
+      <div class="marquee-item">
+        <span class="marquee-text">Quality Without Compromise</span>
+        <span class="marquee-dot"></span>
+        <span class="marquee-text">GOTS Certified</span>
+        <span class="marquee-dot"></span>
+        <span class="marquee-text">It's A Lifestyle</span>
+        <span class="marquee-dot"></span>
+        <span class="marquee-text">Drop SS25</span>
+        <span class="marquee-dot"></span>
+        <span class="marquee-text">Limited Edition</span>
+        <span class="marquee-dot"></span>
+        <span class="marquee-text">The Bizza Club</span>
+        <span class="marquee-dot"></span>
+      </div>
+      <!-- duplicate for seamless loop -->
+      <div class="marquee-item">
+        <span class="marquee-text">Quality Without Compromise</span>
+        <span class="marquee-dot"></span>
+        <span class="marquee-text">GOTS Certified</span>
+        <span class="marquee-dot"></span>
+        <span class="marquee-text">It's A Lifestyle</span>
+        <span class="marquee-dot"></span>
+        <span class="marquee-text">Drop SS25</span>
+        <span class="marquee-dot"></span>
+        <span class="marquee-text">Limited Edition</span>
+        <span class="marquee-dot"></span>
+        <span class="marquee-text">The Bizza Club</span>
+        <span class="marquee-dot"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIFESTYLE SECTION -->
+  <section id="lifestyle">
+    <div class="lifestyle-bg"></div>
+
+    <!-- Aesthetic grid of lifestyle placeholder images -->
+    <div class="lifestyle-grid">
+      <img class="lifestyle-img" src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=600&q=80" alt="" />
+      <img class="lifestyle-img" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&q=80" alt="" />
+      <img class="lifestyle-img" src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&q=80" alt="" />
+      <img class="lifestyle-img" src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=600&q=80" alt="" />
+      <img class="lifestyle-img" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&q=80" alt="" />
+      <img class="lifestyle-img" src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=600&q=80" alt="" />
+    </div>
+    <div class="lifestyle-overlay"></div>
+
+    <div class="lifestyle-content reveal">
+      <p class="section-eyebrow">The Bizza Life</p>
+      <h2 class="section-title">This Is <span class="accent">Not</span><br/>Just Clothing.</h2>
+      <p class="section-body">
+        Beach clubs at golden hour. Rooftop parties under city lights.
+        The drive you take when you want to feel something.
+        Bizza Club is the uniform for people who live like this — or are building toward it.
+      </p>
+
+      <!-- Embedded video placeholder -->
+      <div class="video-frame">
+        <div class="video-inner">
+          <div class="video-shimmer"></div>
+          <div class="play-btn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <polygon points="5,3 19,12 5,21" fill="#8DDFED"/>
+            </svg>
+          </div>
+          <span class="video-caption">Bizza Club — The Lifestyle Reel</span>
+        </div>
+      </div>
+
+      <div class="lifestyle-pills">
+        <span class="pill">Beach Club</span>
+        <span class="pill">City Nights</span>
+        <span class="pill">Supercar Culture</span>
+        <span class="pill">Rooftop Vibes</span>
+        <span class="pill">Bottle Service</span>
+        <span class="pill">Elevated Living</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIVIDER -->
+  <div class="divider reveal">
+    <div class="divider-line"></div>
+    <span class="divider-text">Quality is non-negotiable</span>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- MISSION -->
+  <section id="mission">
+    <div class="mission-text reveal">
+      <p class="section-eyebrow">Our Mission</p>
+      <h2 class="section-title">Style That<br/>Doesn't <span class="accent">Cost</span><br/>The Earth.</h2>
+      <p class="section-body">
+        We started Bizza Club with one belief: you shouldn't have to choose between
+        looking incredible and doing right by the planet. Premium doesn't mean wasteful —
+        it means choosing better. Every piece is made with intention.
+      </p>
+
+      <div class="mission-stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">GOTS Certified Organic<br/>Materials</div>
+      </div>
+      <div class="mission-stat">
+        <div class="stat-num">0</div>
+        <div class="stat-label">Overstock. Drops are<br/>limited by design.</div>
+      </div>
+      <div class="mission-stat" style="border: none;">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Style. Because that's<br/>what we're actually here for.</div>
+      </div>
+    </div>
+
+    <div class="mission-visual reveal">
+      <div class="gots-badge">
+        <div class="gots-icon">GOTS</div>
+        <h3 class="gots-title">Global Organic Textile Standard</h3>
+        <p class="gots-body">
+          GOTS certification means our fabrics are verified organic from farm to finish.
+          No harmful chemicals. No greenwashing. Just the real thing —
+          because our customers deserve nothing less.
+        </p>
+        <span class="gots-tag">Certified Sustainable</span>
+      </div>
+
+      <div style="margin-top: 2px; padding: 32px 48px; background: rgba(141,223,237,0.03); border: 1px solid rgba(141,223,237,0.08); border-top: none;">
+        <p style="font-size: 0.75rem; line-height: 1.9; color: rgba(245,240,235,0.4); font-style: italic;">
+          "Fashion should elevate you — your confidence, your impact, your legacy.
+          That's what The Bizza Club is built for."
+        </p>
+        <p style="margin-top: 16px; font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--bizza-blue);">— The Founders</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MANIFESTO -->
+  <section id="manifesto">
+    <div class="reveal">
+      <p class="section-eyebrow">The Manifesto</p>
+      <h2 class="section-title">The Club<br/><span class="accent">Rules.</span></h2>
+    </div>
+
+    <div class="manifesto-grid">
+      <div class="manifesto-item reveal">
+        <div class="manifesto-num">01</div>
+        <h3 class="manifesto-title">Wear Your Values</h3>
+        <p class="manifesto-body">Style is personal. But it's also a statement.
+        Every Bizza piece is made to the highest organic standard — because what you put on your body matters as much as how it looks.</p>
+      </div>
+      <div class="manifesto-item reveal">
+        <div class="manifesto-num">02</div>
+        <h3 class="manifesto-title">Limited. Intentional. Done.</h3>
+        <p class="manifesto-body">We don't do restocks. We do drops. Each collection is finite — because exclusivity isn't a marketing trick, it's respect for the craft.</p>
+      </div>
+      <div class="manifesto-item reveal">
+        <div class="manifesto-num">03</div>
+        <h3 class="manifesto-title">Live the Aesthetic</h3>
+        <p class="manifesto-body">Bizza isn't a brand you buy. It's a world you enter.
+        Beach clubs, sports cars, golden hours, rooftops — we make the clothes for the life you're living.</p>
+      </div>
+      <div class="manifesto-item reveal">
+        <div class="manifesto-num">04</div>
+        <h3 class="manifesto-title">Premium Is a Standard</h3>
+        <p class="manifesto-body">Higher price. Higher quality. Higher expectations.
+        We source the best organic fabrics because the people who wear us don't settle — and neither do we.</p>
+      </div>
+      <div class="manifesto-item reveal">
+        <div class="manifesto-num">05</div>
+        <h3 class="manifesto-title">Trend. But Make It Last.</h3>
+        <p class="manifesto-body">We track what's happening in culture — then design it to still look good five years from now. Trendy doesn't mean disposable.</p>
+      </div>
+      <div class="manifesto-item reveal">
+        <div class="manifesto-num">06</div>
+        <h3 class="manifesto-title">The Club Is Earned</h3>
+        <p class="manifesto-body">There's no password. No application. You either get it or you don't.
+        When you wear Bizza, you're already in.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE 2 -->
+  <div class="marquee-wrapper">
+    <div class="marquee-track" style="animation-direction: reverse;">
+      <div class="marquee-item">
+        <span class="marquee-text">The Bizza Club</span>
+        <span class="marquee-dot"></span>
+        <span class="marquee-text">It's A Lifestyle</span>
+        <span class="marquee-dot"></span>
+        <span class="marquee-text">You're Either In Or You're Not</span>
+        <span class="marquee-dot"></span>
+        <span class="marquee-text">Drop Coming Soon</span>
+        <span class="marquee-dot"></span>
+        <span class="marquee-text">Organic. Premium. Unapologetic.</span>
+        <span class="marquee-dot"></span>
+      </div>
+      <div class="marquee-item">
+        <span class="marquee-text">The Bizza Club</span>
+        <span class="marquee-dot"></span>
+        <span class="marquee-text">It's A Lifestyle</span>
+        <span class="marquee-dot"></span>
+        <span class="marquee-text">You're Either In Or You're Not</span>
+        <span class="marquee-dot"></span>
+        <span class="marquee-text">Drop Coming Soon</span>
+        <span class="marquee-dot"></span>
+        <span class="marquee-text">Organic. Premium. Unapologetic.</span>
+        <span class="marquee-dot"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFY CTA -->
+  <section id="notify">
+    <div class="notify-content reveal">
+      <p class="section-eyebrow">Get Early Access</p>
+      <h2 class="section-title">Be First<br/>In The <span class="accent">Club.</span></h2>
+      <p class="section-body" style="margin: 0 auto 8px;">
+        Drop notifications. Early access. Members-only previews.
+        Sign up and we'll reach you before anyone else knows it's happening.
+      </p>
+
+      <form class="notify-form" onsubmit="handleNotify(event)">
+        <div class="notify-input-row">
+          <input class="email-input" type="email" id="notify-email" placeholder="Enter your email" required />
+          <button class="email-btn" type="submit">Join The Club</button>
+        </div>
+        <div class="notify-success" id="notify-success">✓ You're in. We'll be in touch.</div>
+        <span class="notify-fine">No spam. Ever. Unsubscribe anytime.</span>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">THE <span>Bizza</span> CLUB</div>
+    <div class="footer-copy">© 2025 The Bizza Club. All rights reserved.</div>
+    <div class="footer-social">
+      <a href="#">Instagram</a>
+      <a href="#">TikTok</a>
+      <a href="#">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    // ── Countdown ────────────────────────────────
+    const launchDate = new Date('2025-09-01T00:00:00');
+
+    function updateCountdown() {
+      const now = new Date();
+      const diff = launchDate - now;
+
+      if (diff <= 0) {
+        document.getElementById('days').textContent = '00';
+        document.getElementById('hours').textContent = '00';
+        document.getElementById('minutes').textContent = '00';
+        document.getElementById('seconds').textContent = '00';
+        return;
+      }
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById('days').textContent    = String(d).padStart(2,'0');
+      document.getElementById('hours').textContent   = String(h).padStart(2,'0');
+      document.getElementById('minutes').textContent = String(m).padStart(2,'0');
+      document.getElementById('seconds').textContent = String(s).padStart(2,'0');
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // ── Particles ────────────────────────────────
+    const container = document.getElementById('particles');
+    for (let i = 0; i < 30; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.cssText = `
+        left: ${Math.random() * 100}%;
+        width: ${Math.random() * 3 + 1}px;
+        height: ${Math.random() * 3 + 1}px;
+        animation-duration: ${Math.random() * 15 + 8}s;
+        animation-delay: ${Math.random() * 10}s;
+        opacity: 0;
+      `;
+      container.appendChild(p);
+    }
+
+    // ── Scroll Reveal ─────────────────────────────
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => observer.observe(el));
+
+    // ── Email Handlers ────────────────────────────
+    function submitEmail(inputId) {
+      const input = document.getElementById(inputId);
+      if (!input.value || !input.value.includes('@')) return;
+      input.value = '';
+      input.placeholder = '✓ You\'re on the list.';
+      input.style.color = '#8DDFED';
+    }
+
+    function handleNotify(e) {
+      e.preventDefault();
+      document.getElementById('notify-email').value = '';
+      const success = document.getElementById('notify-success');
+      success.style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
